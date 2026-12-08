@@ -1,5 +1,5 @@
 ---
-pagetitle: 'Exercise: Predator-prey dynamics with interference competition'
+pagetitle: 'Exercise: Consumer-resource (predator-prey) dynamics with interference competition'
 output: 
   html_document:
     toc: FALSE
@@ -13,17 +13,17 @@ knitr::opts_chunk$set(echo = TRUE)
 klippy::klippy(position = c('top', 'right'))
 ```
 
-# A predator-prey model with interference competition
+# A consumer-resource model with interference competition
 
-Our starting point is the Rosenzweig-MacArthur model, the last model from the previous tab. This model is based on a Holling type-II functional response. This means that the per-capita resource uptake is a saturating function of resource density, where the saturation is the result of predators spending more and more time handling prey instead of looking for new prey. We derived this functional response from first principles in Ecology D.
+Our starting point is the Rosenzweig-MacArthur model, the last model from the previous tab. This model is based on a Holling type-II functional response. This means that the per-capita resource uptake is a saturating function of resource density, where the saturation is the result of consumers spending more and more time handling resources instead of looking for new resources. We derived this functional response from first principles in Ecology D.
 
-Let us assume that the same logic that led to the Holling type-II functional response also applies to interference competition: Each time a predator encounters another predator individual, the two predator interfere (fight) with each other for a time interval of length $g$. Including this leads to
+Let us assume that the same logic that led to the Holling type-II functional response also applies to interference competition: Each time a consumer individual encounters another consumer individual, they interfe (fight) with each other for a time interval of length $g$. Including this leads to
 
 $$
 f(R, C) = \frac{a R}{1 + a h R + a g C}.
 $$
 
-This functional response is known as the *Beddington*-functional response. If $g = 0$, this equation simplifies to the Holling type-II functional response. On the other hand, for $h = 0$ we obtain a functional response based on only interference competition, resulting in a linear functional response with slope $a / (1 + a g C)$. Hence, the rate of food uptake decreases with increasing consumer density $C$. If $h \neq 0 \neq g$, then the rate of food uptake is saturating in $R$, and it saturates faster with increasing $C$. Let us explore this function by plotting if for different predator densities $C$.
+This functional response is known as the *Beddington*-functional response. If $g = 0$, this equation simplifies to the Holling type-II functional response. On the other hand, for $h = 0$ we obtain a functional response based on only interference competition, resulting in a linear functional response with slope $a / (1 + a g C)$. Hence, the rate of food uptake decreases with increasing consumer density $C$. If $h \neq 0 \neq g$, then the rate of food uptake is saturating in $R$, and it saturates faster with increasing $C$.
 
 <!--
 Let us explore this function by plotting if for different predator densities $C$.
@@ -58,7 +58,7 @@ legend("topleft", legend = c("C = 1", "C = 2", "C = 5", "C = 10"), col = colors,
 ```
 -->
 
-Using this functional response, the predator prey system can be written as
+Using this functional response, the consumer-resource system can be written as
 
 $$
 \begin{align}
@@ -67,12 +67,12 @@ $$
 \end{align}
 $$
 
-To analyze this model, it is useful to first obtain the equations for the prey and predator isoclines, just as we did for the previous models. For the model with interference competition, these equations are a abit cumbersome and I give them here:
+To analyze this model, it is useful to first obtain the equations for the consumer and resource isoclines, just as we did for the previous models. For the model with interference competition, these equations are a bit cumbersome and I give them here:
 
 $$
 \begin{align}
-C & = \frac{(1 + a h R)(K - R)r}{a K - a g (K - R) r} \hspace{1 cm} \text{prey isocline}\\
-C & = \frac{(e - d h)}{d g} R - \frac{1}{a g} \hspace{1.55 cm} \text{predator isocline}
+C & = \frac{(1 + a h R)(K - R)r}{a K - a g (K - R) r} \hspace{1 cm} \text{resource isocline}\\
+C & = \frac{(e - d h)}{d g} R - \frac{1}{a g} \hspace{1.55 cm} \text{conumer isocline}
 \end{align}
 $$
 
@@ -111,10 +111,10 @@ But these are just some ideas. Do whatever you feel gives you a good understandi
 
 Let us start by looking at the equations for the two isoclines and how they change in response to $h$, $g$ and $K$.
 
-The first thing to notice is that the predator isocline is a linear function in $R$ with intercept $-1 / (ag)$ and slope $(e - d h) / (d g)$.
-Thus, this isocline is independent of $K$ and increasing $h$ decreases the slope (makes it more tilted to the right). Increasing $g$ moves the intercept closer to $0$ decreases the slope (makes it more tilted to the right). Note that $e -d h > 0$ is a prerequisite for the existence of an intersection point at which the densities of both species are positive (if $e -d h < 0$, the isocline would never be in the positive quadrant).
+The first thing to notice is that the consumer isocline is a linear function in $R$ with intercept $-1 / (ag)$ and slope $(e - d h) / (d g)$.
+Thus, this isocline is independent of $K$ and increasing $h$ moves the point of intersection with x-axis to the right and decreases its slope (making it more tilted to the right). Increasing $g$ moves the intercept closer to $0$ and decreases the slope (again, making it more tilted to the right). Note that $e -d h > 0$ is a prerequisite for the existence of an intersection point at which the densities of both species are positive (if $e -d h < 0$, the isocline is not in the positive quadrant).
 
-Next, let us look at the prey isocline. The effect of $K$ on this isocline seems complicated. On the other hand, both increasing $h$ and increasing $g$ increase this isocline.
+Next, let us look at the resource isocline. The effect of $K$ on this isocline seems complicated. On the other hand, both increasing $h$ and increasing $g$ increase this isocline.
 
 Let us illustrate this pattern by plotting the phase plane with the isoclines.
 
@@ -406,11 +406,11 @@ legend(
 
 The important information from these graphs is how the point of intersection between the resource and consumer isoclines moves as we change parameters. What would we expect?
 
-I would expect that the equilibrium resource density increases with higher $h$ and $g$, simply because both will make the predator less efficient at consuming prey. This is indeed the case as the consumer isocline moves to the right as $h$ is increased and tilts to the right as $g$ is increased! Thus, increasing interference competition makes predators less harmful for the prey!
+I would expect that the equilibrium resource density increases with higher $h$ and $g$, simply because both will make the consumer less efficient at eating resources. This is indeed the case as the consumer isocline shifts and tilts to the right as $h$ is increased and tilts to the right as $g$ is increased! Thus, increasing interference competition makes consumers less harmful for the resource!
 
-For the predator, I would have expected that increasing $h$ and $g$ would decrease equilibrium predator density. Interestingly, the graphs show that this is NOT the case, as the point of intersection moves upwards! How can we understand this? In my opinion, the answer must be that these changes must make the resource *more productive*. Indeed, note that the carrying capacity of the resource is currently $K=150$. Hence, the resource growth rate is maximal at $150 / 2 = 75$. The above table show that increasing $h$ and $g$ moves the predator equilibrium density closer to $75$. The resulting increased productivity benefits the consumer population and more than offsets the decreased efficiency due to higher $h$ and $g$. This illustrates the value of mathematical modelling as it unveils phenomena that at first seem counterintuitive.
+For the consumer, I would expect that increasing $h$ and $g$ would decrease equilibrium consumer density. Interestingly, the graphs show that this is NOT the case, as the point of intersection moves upwards! How can we understand this? In my opinion, the answer must be that these changes make the resource *more productive*. Indeed, note that the carrying capacity of the resource is currently $K=150$. Hence, the resource growth rate is maximal at $150 / 2 = 75$. The above figures show that increasing $h$ and $g$ moves the consumer equilibrium density closer to $75$. The resulting increased productivity benefits the consumer population and more than offsets the decreased efficiency due to higher $h$ and $g$. This illustrates the value of mathematical modelling as it unveils phenomena that at first seem counterintuitive.
 
-
+Another observation that we can make is that increasing $g$ can cause that the consumer isocline intersects with the resource isocline to the right of the the maximum of the resource isocline. Importantly, if this is the case, then the point of intersection between the two isoclines becomes a stable equilibrium, and sustained population dynamical oscillations disappear. We can investigate this by ploting the population dynamics on top of the isoclines.
 
 <!--
 We can ask R to numerically calculate the point where the two isoclines intersect. For this, I use some code the AI produced for me.
@@ -492,18 +492,18 @@ for (i in 1:6) {
 Note, that in this plot I restricted the x-axes from $5$ to $k/2 = 75$, simply to zoom-in into the region around the equilibrium point.
 We can make two observations.
 First, increasing $h$ is destabilizing the equilibrium. This is in agreement with what we know about the Rosenzweig-MacArthur model (*paradox of enrichment*).
-Second, increasing $g$ has the opposite effect, namely stabilizing the equilibrium. This makes intuitive sense: increasing $g$ decreases the slope of the predator isocline, sloping it more to the right. A sufficiently large increase in $g$ will cause the predator isocline to the right of the maximum of the prey isocline, which we know stabilized the equilibrium.
+Second, increasing $g$ has the opposite effect, namely stabilizing the equilibrium. This makes intuitive sense: increasing $g$ decreases the slope of the consumer isocline, sloping it more to the right. A sufficiently large increase in $g$ will cause the consumer isocline to intersect to the right of the maximum of the resource isocline, which we know to stabilize the equilibrium.
 
 Taken together, we can draw the following main conclusions.
 
 1)
-Interference competition increases the equilibrium abundance of prey as predators become less harmful.
+Interference competition increases the equilibrium abundance of resources as consumers become less harmful.
 
 2)
 Interference competition reduces the possibility for limit cycles and the population dynamics are more likely to reach fixed equilibrium densities.
 
 3)
-At lease for the parameter combinations considered above, increasing interference competition also increases predator equilibrium density. This observation is at first surprising, but can be understood based on the fact that the prey population is most productive at half the carrying capacity.
+At lease for the parameter combinations considered above, increasing interference competition also increases consumer equilibrium density. This observation is at first surprising, but can be understood based on the fact that the resource population is most productive at half the carrying capacity.
 
 # Increasing the carryinc capacity form 150 to 220
 
@@ -537,8 +537,9 @@ for (i in seq_along(g)) {
 }
 ```
 
+We can conclude that increasing $K$ increases the range of $h$- and $g$-values where we can observe consumer-resource oscillations along a stable limit cycle, but that otherwise all observations made for $K = 150$ still hold.
 
-```{r echo=FALSE}
+```{r echo=FALSE, eval=FALSE}
 Req <- matrix(NA, nrow = length(g), ncol = length(h), dimnames = list(paste0("g=", g), paste0("h=", h)))
 Ceq <- Req
 
@@ -574,7 +575,7 @@ round(Req, 3) # matrix of resource equilibrium values
 round(Ceq, 3) # matrix of consumer equilibrium values
 ```
 
-```{r echo=FALSE}
+```{r echo=FALSE, eval=FALSE}
 # defining the ODEs
 predprey.interference <- function(t, y, p) {
   R <- y[1]
@@ -610,4 +611,3 @@ for (i in 1:6) {
 }
 ```
 
-We can conclude that increasing $K$ increases the range of $h$- and $g$-values where we can observe a predator-prey oscillations along a stable limit cycle, but that otherwise all observations made for $K = 150$ still hold.

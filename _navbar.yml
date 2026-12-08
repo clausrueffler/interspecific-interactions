@@ -11,10 +11,10 @@ left:
 
       - text: "2. Excercise: Predator-prey with interference"
         href: ./PredatorPreyInterference.html
-#      - text: "2. Excercise: Solutions"
-#        href: ./PopulationDynamicsSolutions.html 
+      - text: "3. Excercise: Predator-prey with interference - Analysis"
+        href: ./PredatorPreyInterferenceAnalysis.html 
 
-      - text: "3. The Tilman resource competition model"
+      - text: "4. The Tilman resource competition model"
         href: ./Tilman.html
 
 #      - text: "3. Excercise: Predator-Prey Interactions"

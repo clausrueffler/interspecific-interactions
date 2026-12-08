@@ -11,8 +11,8 @@
 
 
 
-<title>Exercise: Predator-prey dynamics with interference
-competition</title>
+<title>Exercise: Consumer-resource (predator-prey) dynamics with
+interference competition</title>
 
 <script src="site_libs/header-attrs-2.17/header-attrs.js"></script>
 <script src="site_libs/jquery-3.6.0/jquery-3.6.0.min.js"></script>
@@ -261,7 +261,10 @@ $(document).ready(function () {
       <a href="./PredatorPreyInterference.html">2. Excercise: Predator-prey with interference</a>
     </li>
     <li>
-      <a href="./Tilman.html">3. The Tilman resource competition model</a>
+      <a href="./PredatorPreyInterferenceAnalysis.html">3. Excercise: Predator-prey with interference - Analysis</a>
+    </li>
+    <li>
+      <a href="./Tilman.html">4. The Tilman resource competition model</a>
     </li>
   </ul>
 </li>
@@ -285,23 +288,23 @@ $(document).ready(function () {
   addClassKlippyTo("pre.r, pre.markdown");
   addKlippy('right', 'top', 'auto', '1', 'Copy code', 'Copied!');
 </script>
-<div id="a-predator-prey-model-with-interference-competition"
+<div id="a-consumer-resource-model-with-interference-competition"
 class="section level1">
-<h1>A predator-prey model with interference competition</h1>
+<h1>A consumer-resource model with interference competition</h1>
 <p>Our starting point is the Rosenzweig-MacArthur model, the last model
 from the previous tab. This model is based on a Holling type-II
 functional response. This means that the per-capita resource uptake is a
 saturating function of resource density, where the saturation is the
-result of predators spending more and more time handling prey instead of
-looking for new prey. We derived this functional response from first
-principles in Ecology D.</p>
+result of consumers spending more and more time handling resources
+instead of looking for new resources. We derived this functional
+response from first principles in Ecology D.</p>
 <p>Let us assume that the same logic that led to the Holling type-II
 functional response also applies to interference competition: Each time
-a predator encounters another predator individual, the two predator
-interfere (fight) with each other for a time interval of length <span
+a consumer individual encounters another consumer individual, they
+interfe (fight) with each other for a time interval of length <span
 class="math inline">\(g\)</span>. Including this leads to</p>
 <p><span class="math display">\[
-f(N, C) = \frac{a R}{1 + a h R + a g C}.
+f(R, C) = \frac{a R}{1 + a h R + a g C}.
 \]</span></p>
 <p>This functional response is known as the
 <em>Beddington</em>-functional response. If <span
@@ -314,14 +317,13 @@ C)\)</span>. Hence, the rate of food uptake decreases with increasing
 consumer density <span class="math inline">\(C\)</span>. If <span
 class="math inline">\(h \neq 0 \neq g\)</span>, then the rate of food
 uptake is saturating in <span class="math inline">\(R\)</span>, and it
-saturates faster with increasing <span class="math inline">\(C\)</span>.
-Let us explore this function by plotting if for different predator
-densities <span class="math inline">\(C\)</span>.</p>
+saturates faster with increasing <span
+class="math inline">\(C\)</span>.</p>
 <!--
 Let us explore this function by plotting if for different predator densities $C$.
 <img src="PredatorPreyInterferenceAnalysis_files/figure-html/unnamed-chunk-1-1.png" width="1152" />
 -->
-<p>Using this functional response, the predator prey system can be
+<p>Using this functional response, the consumer-resource system can be
 written as</p>
 <p><span class="math display">\[
 \begin{align}
@@ -332,15 +334,15 @@ dC.
 \end{align}
 \]</span></p>
 <p>To analyze this model, it is useful to first obtain the equations for
-the prey and predator isoclines, just as we did for the previous models.
-For the model with interference competition, these equations are a abit
-cumbersome and I give them here:</p>
+the consumer and resource isoclines, just as we did for the previous
+models. For the model with interference competition, these equations are
+a bit cumbersome and I give them here:</p>
 <p><span class="math display">\[
 \begin{align}
 C &amp; = \frac{(1 + a h R)(K - R)r}{a K - a g (K - R) r} \hspace{1 cm}
-\text{prey isocline}\\
+\text{resource isocline}\\
 C &amp; = \frac{(e - d h)}{d g} R - \frac{1}{a g} \hspace{1.55 cm}
-\text{predator isocline}
+\text{conumer isocline}
 \end{align}
 \]</span></p>
 <!--
@@ -379,21 +381,21 @@ But these are just some ideas. Do whatever you feel gives you a good understandi
 how they change in response to <span class="math inline">\(h\)</span>,
 <span class="math inline">\(g\)</span> and <span
 class="math inline">\(K\)</span>.</p>
-<p>The first thing to notice is that the predator isocline is a linear
+<p>The first thing to notice is that the consumer isocline is a linear
 function in <span class="math inline">\(R\)</span> with intercept <span
 class="math inline">\(-1 / (ag)\)</span> and slope <span
 class="math inline">\((e - d h) / (d g)\)</span>. Thus, this isocline is
 independent of <span class="math inline">\(K\)</span> and increasing
-<span class="math inline">\(h\)</span> decreases the slope (makes it
-more tilted to the right). Increasing <span
-class="math inline">\(g\)</span> moves the intercept closer to <span
-class="math inline">\(0\)</span> decreases the slope (makes it more
-tilted to the right). Note that <span class="math inline">\(e -d h &gt;
-0\)</span> is a prerequisite for the existence of an intersection point
-at which the densities of both species are positive (if <span
-class="math inline">\(e -d h &lt; 0\)</span>, the isocline would never
-be in the positive quadrant).</p>
-<p>Next, let us look at the prey isocline. The effect of <span
+<span class="math inline">\(h\)</span> moves the point of intersection
+with x-axis to the right and decreases its slope (making it more tilted
+to the right). Increasing <span class="math inline">\(g\)</span> moves
+the intercept closer to <span class="math inline">\(0\)</span> and
+decreases the slope (again, making it more tilted to the right). Note
+that <span class="math inline">\(e -d h &gt; 0\)</span> is a
+prerequisite for the existence of an intersection point at which the
+densities of both species are positive (if <span class="math inline">\(e
+-d h &lt; 0\)</span>, the isocline is not in the positive quadrant).</p>
+<p>Next, let us look at the resource isocline. The effect of <span
 class="math inline">\(K\)</span> on this isocline seems complicated. On
 the other hand, both increasing <span class="math inline">\(h\)</span>
 and increasing <span class="math inline">\(g\)</span> increase this
@@ -438,30 +440,31 @@ for (i in seq_along(g)) {
 <p>Let us produce the same plot but for <span class="math inline">\(K =
 220\)</span> instead of <span class="math inline">\(K =
 150\)</span>.</p>
-<p><img src="PredatorPreyInterferenceAnalysis_files/figure-html/unnamed-chunk-4-1.png" width="672" /></p>
+<p><img src="PredatorPreyInterferenceAnalysis_files/figure-html/unnamed-chunk-5-1.png" width="672" /></p>
 <p>The important information from these graphs is how the point of
 intersection between the resource and consumer isoclines moves as we
 change parameters. What would we expect?</p>
 <p>I would expect that the equilibrium resource density increases with
 higher <span class="math inline">\(h\)</span> and <span
 class="math inline">\(g\)</span>, simply because both will make the
-predator less efficient at consuming prey. This is indeed the case as
-the consumer isocline moves to the right as <span
+consumer less efficient at eating resources. This is indeed the case as
+the consumer isocline shifts and tilts to the right as <span
 class="math inline">\(h\)</span> is increased and tilts to the right as
 <span class="math inline">\(g\)</span> is increased! Thus, increasing
-interference competition makes predators less harmful for the prey!</p>
-<p>For the predator, I would have expected that increasing <span
+interference competition makes consumers less harmful for the
+resource!</p>
+<p>For the consumer, I would expect that increasing <span
 class="math inline">\(h\)</span> and <span
-class="math inline">\(g\)</span> would decrease equilibrium predator
+class="math inline">\(g\)</span> would decrease equilibrium consumer
 density. Interestingly, the graphs show that this is NOT the case, as
 the point of intersection moves upwards! How can we understand this? In
-my opinion, the answer must be that these changes must make the resource
+my opinion, the answer must be that these changes make the resource
 <em>more productive</em>. Indeed, note that the carrying capacity of the
 resource is currently <span class="math inline">\(K=150\)</span>. Hence,
 the resource growth rate is maximal at <span class="math inline">\(150 /
-2 = 75\)</span>. The above table show that increasing <span
+2 = 75\)</span>. The above figures show that increasing <span
 class="math inline">\(h\)</span> and <span
-class="math inline">\(g\)</span> moves the predator equilibrium density
+class="math inline">\(g\)</span> moves the consumer equilibrium density
 closer to <span class="math inline">\(75\)</span>. The resulting
 increased productivity benefits the consumer population and more than
 offsets the decreased efficiency due to higher <span
@@ -469,6 +472,14 @@ class="math inline">\(h\)</span> and <span
 class="math inline">\(g\)</span>. This illustrates the value of
 mathematical modelling as it unveils phenomena that at first seem
 counterintuitive.</p>
+<p>Another observation that we can make is that increasing <span
+class="math inline">\(g\)</span> can cause that the consumer isocline
+intersects with the resource isocline to the right of the the maximum of
+the resource isocline. Importantly, if this is the case, then the point
+of intersection between the two isoclines becomes a stable equilibrium,
+and sustained population dynamical oscillations disappear. We can
+investigate this by ploting the population dynamics on top of the
+isoclines.</p>
 <!--
 We can ask R to numerically calculate the point where the two isoclines intersect. For this, I use some code the AI produced for me.
 
@@ -564,7 +575,7 @@ for (i in 1:6) {
     abline(a = -1/(a*g[i]), b = (e - d * h[j]) / (d * g[i]), lty = 2, col = &quot;blue&quot;) 
   }
 }</code></pre>
-<p><img src="PredatorPreyInterferenceAnalysis_files/figure-html/unnamed-chunk-6-1.png" width="672" /></p>
+<p><img src="PredatorPreyInterferenceAnalysis_files/figure-html/unnamed-chunk-7-1.png" width="672" /></p>
 <p>Note, that in this plot I restricted the x-axes from <span
 class="math inline">\(5\)</span> to <span class="math inline">\(k/2 =
 75\)</span>, simply to zoom-in into the region around the equilibrium
@@ -575,49 +586,34 @@ is in agreement with what we know about the Rosenzweig-MacArthur model
 class="math inline">\(g\)</span> has the opposite effect, namely
 stabilizing the equilibrium. This makes intuitive sense: increasing
 <span class="math inline">\(g\)</span> decreases the slope of the
-predator isocline, sloping it more to the right. A sufficiently large
+consumer isocline, sloping it more to the right. A sufficiently large
 increase in <span class="math inline">\(g\)</span> will cause the
-predator isocline to the right of the maximum of the prey isocline,
-which we know stabilized the equilibrium.</p>
+consumer isocline to intersect to the right of the maximum of the
+resource isocline, which we know to stabilize the equilibrium.</p>
 <p>Taken together, we can draw the following main conclusions.</p>
 <ol style="list-style-type: decimal">
 <li><p>Interference competition increases the equilibrium abundance of
-prey as predators become less harmful.</p></li>
+resources as consumers become less harmful.</p></li>
 <li><p>Interference competition reduces the possibility for limit cycles
 and the population dynamics are more likely to reach fixed equilibrium
 densities.</p></li>
 <li><p>At lease for the parameter combinations considered above,
-increasing interference competition also increases predator equilibrium
+increasing interference competition also increases consumer equilibrium
 density. This observation is at first surprising, but can be understood
-based on the fact that the prey population is most productive at half
-the carrying capacity.</p></li>
+based on the fact that the resource population is most productive at
+half the carrying capacity.</p></li>
 </ol>
 </div>
 </div>
 <div id="increasing-the-carryinc-capacity-form-150-to-220"
 class="section level1">
 <h1>Increasing the carryinc capacity form 150 to 220</h1>
-<p><img src="PredatorPreyInterferenceAnalysis_files/figure-html/unnamed-chunk-7-1.png" width="672" /></p>
-<pre><code>##         h=1e-04  h=0.1  h=0.2  h=0.3
-## g=1e-04  20.003 22.223 25.001 28.573
-## g=0.1    20.950 23.383 26.455 30.445
-## g=0.2    21.981 24.655 28.060 32.532
-## g=0.3    23.104 26.050 29.835 34.857
-## g=0.4    24.330 27.583 31.801 37.450
-## g=0.5    25.672 29.271 33.978 40.336</code></pre>
-<pre><code>##         h=1e-04  h=0.1  h=0.2  h=0.3
-## g=1e-04   9.092  9.989 11.080 12.431
-## g=0.1     9.477 10.449 11.637 13.116
-## g=0.2     9.892 10.946 12.241 13.861
-## g=0.3    10.339 11.483 12.895 14.667
-## g=0.4    10.820 12.062 13.602 15.537
-## g=0.5    11.338 12.688 14.365 16.470</code></pre>
-<p><img src="PredatorPreyInterferenceAnalysis_files/figure-html/unnamed-chunk-9-1.png" width="672" /></p>
+<p><img src="PredatorPreyInterferenceAnalysis_files/figure-html/unnamed-chunk-8-1.png" width="672" /></p>
 <p>We can conclude that increasing <span
 class="math inline">\(K\)</span> increases the range of <span
 class="math inline">\(h\)</span>- and <span
-class="math inline">\(g\)</span>-values where we can observe a
-predator-prey oscillations along a stable limit cycle, but that
+class="math inline">\(g\)</span>-values where we can observe
+consumer-resource oscillations along a stable limit cycle, but that
 otherwise all observations made for <span class="math inline">\(K =
 150\)</span> still hold.</p>
 </div>
